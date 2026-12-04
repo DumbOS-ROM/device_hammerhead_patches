@@ -1,0 +1,29 @@
+From 91bf642cfd612c21b54528e1196d47b7dc7e880b Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 13:31:45 +0000
+Subject: [PATCH 2/2] WallpaperManager: guard null sGlobals in
+ lockScreenWallpaperExists
+
+---
+ core/java/android/app/WallpaperManager.java | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/core/java/android/app/WallpaperManager.java b/core/java/android/app/WallpaperManager.java
+index dea1a050..890192aa 100644
+--- a/core/java/android/app/WallpaperManager.java
++++ b/core/java/android/app/WallpaperManager.java
+@@ -2179,9 +2179,9 @@ public class WallpaperManager {
+      * @hide
+      */
+     public boolean lockScreenWallpaperExists() {
+-        if (sGlobals.mService == null) {
++        if (sGlobals == null || sGlobals.mService == null) {
+             Log.w(TAG, "WallpaperService not running");
+-            throw new RuntimeException(new DeadSystemException());
++            return false;
+         }
+         try {
+             return sGlobals.mService.lockScreenWallpaperExists();
+-- 
+2.43.0
+

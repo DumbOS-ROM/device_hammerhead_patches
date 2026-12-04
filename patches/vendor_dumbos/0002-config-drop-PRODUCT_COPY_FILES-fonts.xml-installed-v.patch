@@ -1,7 +1,7 @@
 From 3ad8a2345b8b14ebb5300b54f56ded5fd95bf095 Mon Sep 17 00:00:00 2001
 From: Angger <eiarf@users.noreply.github.com>
 Date: Fri, 4 Dec 2026 08:53:00 +0000
-Subject: [PATCH 2/3] config: drop PRODUCT_COPY_FILES fonts.xml (installed via
+Subject: [PATCH 2/4] config: drop PRODUCT_COPY_FILES fonts.xml (installed via
  frameworks/base)
 
 ---

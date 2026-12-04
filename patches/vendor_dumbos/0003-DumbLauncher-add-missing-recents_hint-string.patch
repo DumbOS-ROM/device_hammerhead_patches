@@ -1,7 +1,7 @@
 From e651614e10032e828c903d1a6de04fd7c5db61e6 Mon Sep 17 00:00:00 2001
 From: Angger <eiarf@users.noreply.github.com>
 Date: Fri, 4 Dec 2026 09:41:18 +0000
-Subject: [PATCH 3/3] DumbLauncher: add missing recents_hint string
+Subject: [PATCH 3/4] DumbLauncher: add missing recents_hint string
 
 ---
  apps/DumbLauncher/res/values/strings.xml | 1 +

@@ -1,0 +1,24 @@
+From 38fd5b703ee7a8fdf1e62f6a0e1f2ffa92e842d2 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 13:31:45 +0000
+Subject: [PATCH 4/4] prebuilt: drop fonts.xml from SimpleKeyboard overrides
+
+---
+ prebuilt/Android.bp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/prebuilt/Android.bp b/prebuilt/Android.bp
+index 65d69c6..8c72b1b 100644
+--- a/prebuilt/Android.bp
++++ b/prebuilt/Android.bp
+@@ -80,7 +80,6 @@ android_app_import {
+         "FontLatoOverlay",
+         "FontRubikOverlay",
+         "fonts_customization.xml",
+-        "fonts.xml",
+         "NotoSansCJK-Regular.ttc",
+         "NotoSerifCJK-Regular.ttc",
+         "libtextclassifier_annotator_en_model",
+-- 
+2.43.0
+
