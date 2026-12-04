@@ -1,0 +1,49 @@
+From b1b69bcc9cc711730771a9a72c3cea05767e2870 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 14:01:47 +0000
+Subject: [PATCH 2/2] camera: match CaptureRequest userTag parceling with A13
+ Java side
+
+---
+ camera/camera2/CaptureRequest.cpp | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/camera/camera2/CaptureRequest.cpp b/camera/camera2/CaptureRequest.cpp
+index ebc09d7..cce647a 100644
+--- a/camera/camera2/CaptureRequest.cpp
++++ b/camera/camera2/CaptureRequest.cpp
+@@ -146,6 +146,19 @@ status_t CaptureRequest::readFromParcel(const android::Parcel* parcel) {
+         mSurfaceIdxList.push_back(surfaceIdx);
+     }
+ 
++    int32_t hasUserTag = 0;
++    if ((err = parcel->readInt32(&hasUserTag)) != OK) {
++        ALOGE("%s: Failed to read hasUserTag from parcel", __FUNCTION__);
++        return err;
++    }
++    if (hasUserTag != 0) {
++        String16 userTag;
++        if ((err = parcel->readString16(&userTag)) != OK) {
++            ALOGE("%s: Failed to read userTag from parcel", __FUNCTION__);
++            return err;
++        }
++    }
++
+     return OK;
+ }
+ 
+@@ -213,6 +226,11 @@ status_t CaptureRequest::writeToParcel(android::Parcel* parcel) const {
+             return err;
+         }
+     }
++
++    if ((err = parcel->writeInt32(0)) != OK) {
++        ALOGE("%s: Failed to write hasUserTag to parcel", __FUNCTION__);
++        return err;
++    }
+     return OK;
+ }
+ 
+-- 
+2.43.0
+
