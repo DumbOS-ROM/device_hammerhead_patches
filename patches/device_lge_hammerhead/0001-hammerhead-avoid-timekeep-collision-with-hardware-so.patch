@@ -1,0 +1,42 @@
+From 8c5a18045e319175286c599586f94d12e7538103 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 08:38:54 +0000
+Subject: [PATCH] hammerhead: avoid timekeep collision with
+ hardware/sony/timekeep
+
+---
+ init.hammerhead.rc  | 3 +++
+ timekeep/Android.mk | 2 ++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/init.hammerhead.rc b/init.hammerhead.rc
+index d10cb5b..e4a04be 100644
+--- a/init.hammerhead.rc
++++ b/init.hammerhead.rc
+@@ -77,6 +77,9 @@ on early-boot
+     start vendor.qseecomd
+ 
+ on boot
++    # Set system as owner of RTC node
++    chown system system /sys/class/rtc/rtc0/since_epoch
++
+     # bluetooth
+     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+diff --git a/timekeep/Android.mk b/timekeep/Android.mk
+index 5c5b2fc..41983cf 100644
+--- a/timekeep/Android.mk
++++ b/timekeep/Android.mk
+@@ -1,3 +1,4 @@
++ifeq ($(wildcard hardware/sony/timekeep/Android.bp),)
+ LOCAL_PATH:= $(call my-dir)
+ 
+ include $(CLEAR_VARS)
+@@ -23,3 +24,4 @@ LOCAL_PRIVILEGED_MODULE := true
+ LOCAL_PROGUARD_ENABLED := disabled
+ LOCAL_PROPRIETARY_MODULE := true
+ include $(BUILD_PACKAGE)
++endif
+-- 
+2.43.0
+

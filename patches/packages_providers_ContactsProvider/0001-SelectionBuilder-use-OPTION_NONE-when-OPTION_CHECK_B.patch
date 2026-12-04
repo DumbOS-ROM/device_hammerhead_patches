@@ -1,0 +1,26 @@
+From 06c7494cf969bfb6d527bf140d4d604250a44f80 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 10:04:56 +0000
+Subject: [PATCH] SelectionBuilder: use OPTION_NONE when OPTION_CHECK_BRACKETS
+ is absent
+
+---
+ src/com/android/providers/contacts/util/SelectionBuilder.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/com/android/providers/contacts/util/SelectionBuilder.java b/src/com/android/providers/contacts/util/SelectionBuilder.java
+index e21e2e2..a32dd4f 100644
+--- a/src/com/android/providers/contacts/util/SelectionBuilder.java
++++ b/src/com/android/providers/contacts/util/SelectionBuilder.java
+@@ -45,7 +45,7 @@ public class SelectionBuilder {
+      */
+     public SelectionBuilder addClause(String clause) {
+         if (!TextUtils.isEmpty(clause)) {
+-            SQLiteTokenizer.tokenize(clause, SQLiteTokenizer.OPTION_CHECK_BRACKETS, null);
++            SQLiteTokenizer.tokenize(clause, SQLiteTokenizer.OPTION_NONE, null);
+             mWhereClauses.add(clause);
+         }
+         return this;
+-- 
+2.43.0
+

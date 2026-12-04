@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project path="device/lge/hammerhead" name="z3DD3r/android_device_lge_hammerhead" remote="github" revision="lineage-20.0" />
+  <project path="kernel/lge/hammerhead" name="z3DD3r/android_kernel_lge_hammerhead" remote="github" revision="lineage-20.0" />
+  <project path="vendor/lge" name="z3DD3r/android_vendor_lge" remote="github" revision="lineage-20.0" />
+</manifest>

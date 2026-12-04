@@ -1,0 +1,22 @@
+From e651614e10032e828c903d1a6de04fd7c5db61e6 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 09:41:18 +0000
+Subject: [PATCH 3/3] DumbLauncher: add missing recents_hint string
+
+---
+ apps/DumbLauncher/res/values/strings.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/DumbLauncher/res/values/strings.xml b/apps/DumbLauncher/res/values/strings.xml
+index fc4b50d..488a30d 100644
+--- a/apps/DumbLauncher/res/values/strings.xml
++++ b/apps/DumbLauncher/res/values/strings.xml
+@@ -13,4 +13,5 @@
+     <string name="recents_empty">No recent apps</string>
+     <string name="recents_close">Close</string>
+     <string name="recents_footer_hint">Single-process Recents • Hold item to Force Stop</string>
++    <string name="recents_hint">Single-process Recents • Hold item to Force Stop</string>
+ </resources>
+-- 
+2.43.0
+

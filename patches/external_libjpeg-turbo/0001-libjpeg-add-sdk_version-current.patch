@@ -1,0 +1,25 @@
+From e9d43182a5e70069c593024500ccb3d9f0545dc7 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 08:32:48 +0000
+Subject: [PATCH] libjpeg: add sdk_version: current
+
+Change-Id: I8b3b78b0aa3d334c9b8bdec0a670caf87f325d5c
+---
+ Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Android.bp b/Android.bp
+index 02e2d11..334892f 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -288,6 +288,7 @@ cc_library {
+             enabled: true,
+         },
+     },
++    sdk_version: "current",
+ }
+ 
+ // Build static library against the NDK
+-- 
+2.43.0
+

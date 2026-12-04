@@ -1,0 +1,40 @@
+From 48b6012d005e10b3ea6419a2f817219d1dfd7e83 Mon Sep 17 00:00:00 2001
+From: Angger <eiarf@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 10:07:40 +0000
+Subject: [PATCH] PhoneInterfaceManager: inline SHELL_UID check when
+ TelephonyPermissions.isShell is absent
+
+---
+ src/com/android/phone/CarrierConfigLoader.java   | 2 +-
+ src/com/android/phone/PhoneInterfaceManager.java | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/com/android/phone/CarrierConfigLoader.java b/src/com/android/phone/CarrierConfigLoader.java
+index 3451cbd..00c639e 100644
+--- a/src/com/android/phone/CarrierConfigLoader.java
++++ b/src/com/android/phone/CarrierConfigLoader.java
+@@ -1327,7 +1327,7 @@ public class CarrierConfigLoader extends ICarrierConfigLoader.Stub {
+ 
+         // Do not allow shell UID to override the carrier config. This will not impact
+         // the CTS and telephony shell commands as they use different uids
+-        if (TelephonyPermissions.isShell(getBinderCallingUid())) {
++        if (android.os.UserHandle.getAppId(getBinderCallingUid()) == android.os.Process.SHELL_UID) {
+             throw new SecurityException("overrideConfig cannot be invoked by shell");
+         }
+ 
+diff --git a/src/com/android/phone/PhoneInterfaceManager.java b/src/com/android/phone/PhoneInterfaceManager.java
+index 48aeced..7a0dc72 100755
+--- a/src/com/android/phone/PhoneInterfaceManager.java
++++ b/src/com/android/phone/PhoneInterfaceManager.java
+@@ -8264,7 +8264,7 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
+     public int setAllowedCarriers(CarrierRestrictionRules carrierRestrictionRules) {
+         // Shell has MODIFY_PHONE_STATE permission even without root
+         // But we don't want adb shell to disable carrier restrictions
+-        if (TelephonyPermissions.isShell(Binder.getCallingUid())) {
++        if (android.os.UserHandle.getAppId(Binder.getCallingUid()) == android.os.Process.SHELL_UID) {
+             throw new SecurityException("setAllowedCarriers cannot be invoked by shell");
+         }
+         enforceModifyPermission();
+-- 
+2.43.0
+
