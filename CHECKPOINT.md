@@ -1,11 +1,10 @@
 # CHECKPOINT — hammerhead (DumbOS Android 13 / lineage-20.0 UL)
 
-- **Tanggal/Waktu:** 2026-12-04 21:17
-- **Build ID / Artifact Terakhir:** `DumbOS-20.0-20261204-UNOFFICIAL-hammerhead.zip` (`527,712,962` bytes / ~503.26 MiB)
-  - **SHA-256 ZIP:** `1f395aa15fd19159ff8a6b939c71018ce505287fef303bf00b1c46b94634d6fa`
-  - **MD5 ZIP:** `a64b2c197e94954b717b715b033ca52b`
-  - **SHA-256 `boot.img`:** `9982a45c08f0aa400d567bee0d87cdfae5c3d38eb972b4f9de75cb9afbde30c8`
-  - **Download Link:** https://gofile.io/d/cr79NASH
+- **Tanggal/Waktu:** 2026-12-06 01:48
+- **Build ID / Artifact Terakhir:** `DumbOS-20.0-20261205-UNOFFICIAL-hammerhead.zip` (`527,728,426` bytes / ~503.28 MiB)
+  - **SHA-256 ZIP:** `0899964ada6f075a4353e21be936ea012a58463523cf97de6043a52abf1bcc8d`
+  - **SHA-256 `boot.img`:** `76b2acb30f5206d55d821cd7736a837ffe896d5b814af38587064c27de63a7d3`
+  - **Download Link:** https://github.com/DumbOS-ROM/releases/releases/tag/hammerhead-20261204
 - **Kernel:** `3.4.113-z3DD3r-gc802a74b` (`z3DD3r/android_kernel_lge_hammerhead` branch `lineage-20.0`) | **SELinux:** `Enforcing`
 - **Batas Partisi (Repartitioned Nexus 5 16 GB):**
   - `boot`: `9,588,736` bytes / `<= 23068672` bytes (`41.57%`) — **PASS**
@@ -48,4 +47,4 @@
 
 ## 5. Bukti Audit Terakhir
 - **Audit Logcat (15.837 baris):** `0` `FATAL EXCEPTION`, `0` `ANR`, `0` `SIGSEGV/SIGABRT`.
-- **Final Clean Full Build (`mka bacon -j64`):** `BACON_RC=0` (`04:13`).
+- **Final Clean Full Build (`mka bacon -j64`):** `BACON_RC=0` (`01:19:39`), menyertakan fix `dumbos-setup` (`6aad393`: membiarkan `com.android.sdksandbox` aktif untuk 2nd+ reboot).
