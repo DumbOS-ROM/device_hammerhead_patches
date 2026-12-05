@@ -8,6 +8,7 @@ PATCH_ROOT="$SCRIPT_DIR/patches"
 declare -A REPO_MAP=(
   ["device_lge_hammerhead"]="device/lge/hammerhead"
   ["external_libjpeg-turbo"]="external/libjpeg-turbo"
+  ["frameworks_av"]="frameworks/av"
   ["frameworks_base"]="frameworks/base"
   ["packages_apps_Settings"]="packages/apps/Settings"
   ["packages_providers_ContactsProvider"]="packages/providers/ContactsProvider"
@@ -27,7 +28,11 @@ for key in "${!REPO_MAP[@]}"; do
     [ -f "$patch" ] || continue
     subj=$(grep -m1 '^Subject: ' "$patch" | sed 's/^Subject: \[PATCH[^]]*\] //')
     if git -C "$repo_dir" log -n 20 --format=%s | grep -Fxq "$subj"; then
-      echo "SKIP (already applied): $rel -> $subj"
+      echo "SKIP (commit present): $rel -> $subj"
+      continue
+    fi
+    if git -C "$repo_dir" apply --check --reverse "$patch" >/dev/null 2>&1; then
+      echo "SKIP (already in tree): $rel -> $(basename "$patch")"
       continue
     fi
     echo "APPLY: $rel -> $(basename "$patch")"
